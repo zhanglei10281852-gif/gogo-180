@@ -113,6 +113,13 @@ func Compile(d *draft.Draft) (*Deck, error) {
 			}
 			row[shaft-1] = true
 		}
+		// A sinking-shed tie-up names the shafts that go down. The head raises the
+		// others, or it weaves the negative of the drafted cloth.
+		if d.Shed() == draft.Sinking {
+			for shaft := range row {
+				row[shaft] = !row[shaft]
+			}
+		}
 		k.rows = append(k.rows, row)
 	}
 	return k, nil
